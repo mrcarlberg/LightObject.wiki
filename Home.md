@@ -36,7 +36,7 @@ The LightObject framework has a wide spectra of functionality for constructing a
 
 * __A model driven metadata definition of the content and the structure of the data using an Xcode model compliant definition.__ 
 
-   It's possible to create the metadata model in Xcode model builder or by hand and let this model reside in the application or on the server. When the application initializes the LightObject framework it asks the backend for the model. 
+   It's possible to create the metadata model in Xcode model builder or by hand and let this model reside in the application or on the server. When the application initialises the LightObject framework it asks the backend for the model. 
    
    Models consists of entities, attributes and relationships to other entities. Each of there have properties that tells the LightObject framework how it should handle them in different situations.
    
@@ -188,6 +188,7 @@ Something interesting
 ```
 
 * How to add an operator to the fetch
+
 An operator is extra information that is sent to the backend. It is used for example to tell the backend to do a lazy fetch (just send the primary keys) or count the number of objects (just send a number with the number of rows).
 The default behavior that is used with the [objc-backend](https://gitHub.com/mrcarlberg/objj-backend) is to add the operator after the method in the url. Normal url for a fetch is http://localhost/backend/fetch/Person. If a ```lazy``` operator is added the url will look like http://localhost/backend/fetch/lazy/Person
 
@@ -203,6 +204,7 @@ The default behavior that is used with the [objc-backend](https://gitHub.com/mrc
 ```
 
 * How to use a special method (function) in the backend to fetch objects
+
 The default behavior that is used with the [objc-backend](https://gitHub.com/mrcarlberg/objj-backend) is to use the method ```fetch``` to fetch objects. Normal url for a fetch is http://localhost/backend/fetch/Person. If a special method is implemented in the backend to send objects to the client the url will look like http://localhost/backend/MyMethod/Person. This is how to tell the LOF to use an alternative method to fetch the objects
 
 ```objective-c

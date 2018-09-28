@@ -176,7 +176,7 @@ Something interesting
 
 ## <a name="head7"></a> Examples
 
-* How to fetch all rows of a entity
+* How to fetch all rows of an entity
 
 ```objective-c
     var fetchSpecification = [LOFetchSpecification fetchSpecificationForEntityNamed:@"Person" qualifier:nil];

@@ -176,8 +176,16 @@ Something interesting
 
 ## <a name="head7"></a> Examples
 
+* How to do fetch all rows of a entity
 
-Something interesting
+```objective-c
+    var fetchSpecification = [LOFetchSpecification fetchSpecificationForEntityNamed:@"Person" qualifier:nil];
+    [objectContext requestObjectsWithFetchSpecification:fetch SpecificationwithCompletionHandler:function(objects, statusCode) {
+        if (statusCode === 200) {
+            // Do something with the objects
+        }
+    }];
+```
 
 
 -----

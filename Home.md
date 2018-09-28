@@ -1,1 +1,184 @@
-Welcome to the LightObject wiki!
+# Welcome to the LightObject wiki home!
+
+
+This [wiki](https://github.com/mrcarlberg/LightObject/wiki) will try to cover the ins and outs of the [LightObject framework](https://github.com/mrcarlberg/LightObject). The LightObject framework is a Objective-J framework that can be included in a [Cappuccino](http://cappuccino-project.org) application to request for and receive JSON structured data that will be transformed into Objective-J objects in the application. LightObject is a lightweight framework based on the concept found in Apples Enterprise Objects Framework (EOF) used in WebObjects. There are also similarities with Apples CoreData framework used in MacOSX desktop applications for easy storing and retrieving of information as objects. Although the named frameworks are so called Object Relational Mapping (ORM) frameworks the LightObject does not map against a relational database, but to a specific JSON data structure. It also uses a REST like protocol when talking to the data source. The datasource can reside on any place defined with an URL. Similar to the CoreData framework it would possible to use local datasources other than DMBS, like local files or databases if a custom LOObjectStore is implemented.
+
+To fetch data one will need some kind of server backend that handles the requests for data used in the client application. There is a simple generic backend application running under node.js that can be downloaded from GitHub, it's called [objj-backend](https://github.com/mrcarlberg/objj-backend). It uses a [PostgreSQL](http://www.postgresql.org) database engine to store the data.
+
+
+## Contents
+
+[Functionality overview](#head1)
+
+
+[Model driven Object structure](#head2)
+
+
+[Common used API](#head3)
+
+
+[Using predicate to fetch objects](#head4)
+
+
+[Faulting and lazy fetch](#head5)
+
+
+[The REST like protocol](#head6)
+
+
+-----
+
+
+## <a name="head1"></a> Functionality overview
+
+
+The LightObject framework has a wide spectre of functionality for constructing and accessing object structures. 
+
+* __A model driven metadata definition of the content and the structure of the data using an Xcode model compliant definition.__ 
+
+   It's possible to create the metadata model in Xcode model builder or by hand and let this model reside in the application or on the server. When the application initialises the LightObject framework it asks the backend for the model. 
+   
+   Models consists of entities, attributes and relationships to other entities. Each of there have properties that tells the LightObject framework how it should handle them in different situations.
+   
+   See more in the chapter named [Model driven Object structure](#head2).
+   
+* __A fetch is defined by specifying the entity and in cases a predicate and/or an operator.__ 
+
+   A fetch is defined using a `LOFetchSpecification` that can have predicates and operators. This makes it easy to fetch the a count or a sorted list of objects if the server backend can handle it. A simple fetch specification can be done like this:
+   
+   Example:
+   
+   `var fetchSpecification = [LOFetchSpecification fetchSpecificationForEntityNamed:@"Person"];`
+   
+   See more in the chapter named [Common used API](#head3) and in the chapter named [Using predicate to fetch objects](#head4).
+   
+* __Filtering objects is done using a `CPPredicate`.__
+
+   So accessing an object using a primary key or filtering objects of a special entity is done by constructing a predicate similar to the WHERE clause in an SQL statement. It can be an easy predicate like "socialSecurityNumber = '2420129'" or a more complicated one like "firstname = 'Marion' and 'surname like 'M*''". 
+   
+   Example:
+   
+   `var predicate = [CPPredicate predicateWithFormat: @"firstname like 'J*' and 'surname = 'Bach'"];`
+   
+* __Objects are locally stored in an `LOObjectContext` who keeps track of changes done.__
+
+   When objects are fetched they are registered in the `LOObjectContext`. This context keeps track of changes done to the objects and can also tell if the object is stored or newly created. Some other functions are creating new objects of a type, insert objects and delete objects in the context. It also handles the relationship between the objects.
+   
+* __Requesting objects asynchronously from backend datasource are also done using an `LOObjectContext`.__
+
+   Since the backend data source probably resides at a server elsewhere than the application LightObject is using an asynchronous protocol to request data. Therefore the `LOObjectContext` implements request methods using callbacks. This is nicely handled using a delegate or preferably using a completion handler.
+   
+   Example:
+   
+   ```objective-c
+    var objectContext = [[LOObjectContext alloc] init];
+    var predicate = [CPPredicate predicateWithFormat: @"firstname like 'J*' and 'surname = 'Bach'"];
+    var fetchSpecification = [LOFetchSpecification fetchSpecificationForEntityNamed:@"Person"];
+    
+	[fetchSpecification setQualifier:predicate];
+    [objectContext requestObjectsWithFetchSpecification:fetchSpecification 
+								  withCompletionHandler:function(persons, statusCode) {
+        if (statusCode === 200 && [persons count] > 0) myFetchedPersons = persons;
+    }];
+   ```
+
+* __Objects can be kept in array controllers and object controllers for easy access.__
+
+   Since bindings is one of the key features in a Cappuccino application LightObject implements a subclass of `CPArrayController` called `LOArrayController`. Using this controller, in connection with the CPObjectController and bindings to user interface views, it is easy to setup a user interface either using the Xcode InterfaceBuilder or using code. This is the key feature for creating a whole CRUD application in InterfaceBuilder using no code at all.
+   
+   
+* __Object changes can be automatically stored using auto commit or be handled as transactions.__
+
+   By default the object context is set to auto commit where all changes will be save when the change occur. But it can also be set to not autocommit, in that case the object context stores all changes until it gets either a `saveChanges` message or a `revert` message. The `saveChanges` message creates a JSON structure with the changes, whether inserts, changes or deletes, and sends them via the object store to the backend. It looks fore that the changes is done in the right order.
+   
+
+* __When relationship between entites in the model are present, fetching objects creates faults to the related objects.__
+
+   In order to handle fetching objects with relaionship to other objects, LightObject framework creates faults to the related object. Faults are not triggered until they are accessed. This is crucial to avoid all data in the database. Since all requests are handled asynchronously it is important to make sure code that is depending on the actual values is runned after the fault is completely fetched. In case binding is used the binding will update the UI when the fault is completely fetched.
+   
+
+-----
+
+
+## <a name="head2"></a> Model driven Object structure
+
+
+The ability to create a data model in Xcode is timesaving and it can also give the modeler a birds view of the the applications data. What is created is actually a directory with the appendix .xcdatamodeld that contains the XML file that defines the model. Of cause this XML file can be constructed without Xcode as well. The XML structure is explained 
+
+Here is a much simplified standard .xcdatamodeld content file example:
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model userDefinedModelVersionIdentifier="" type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="10171" systemVersion="15E65" minimumToolsVersion="Xcode 7.0">
+    <entity name="Organization" syncable="YES">
+        <attribute name="city" optional="YES" syncable="YES"/>
+        <attribute name="name" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="streetaddress" optional="YES" attributeType="String" syncable="YES"/>
+        <relationship name="employees" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Person" inverseName="organization" inverseEntity="Person" syncable="YES"/>
+    </entity>
+    <entity name="Person" syncable="YES">
+        <attribute name="firstname" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="surname" optional="YES" attributeType="String" syncable="YES"/>
+        <relationship name="organization" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Organization" inverseName="employees" inverseEntity="Organization" syncable="YES"/>
+    </entity>
+</model>
+```
+
+LightObject reads this file so it can understand the data recieve from a backend, it uses it to create and populate the objects in the application. Only a subset of the info CoreData uses is valid in LightObject.
+
+In the model it is possible to add properties to entities, attributes and relationships. Some of these properties that Xcode visualize are not used and some is not present in Xcode to set other than if you name them yourself in the user info part of the definition. A list of the properties used are explained here:
+
+|      |Property|   Explanation                     |Optional|User Info|
+|------|--------|-----------------------------------|:------:|:-------:|
+|Entity|name    | Name of the entity                |        |         |
+|      |class	| The name of the class             |  Yes   |   Yes   |
+|      |xxxx    | Xxxxy                             |        |         |
+|      |xxxx    | Xxxxy                             |        |         |
+|      |xxxx    | Xxxxy                             |        |         |
+
+-----
+
+
+## <a name="head3"></a> Common used API
+
+
+Something interesting
+
+
+-----
+
+
+## <a name="head4"></a> Using predicate to fetch objects
+
+
+Something interesting
+
+
+-----
+
+
+## <a name="head5"></a> Faulting and lazy fetch
+
+
+Something interesting
+
+
+-----
+
+
+## <a name="head6"></a> The REST like protocol
+
+
+Something interesting
+
+
+-----
+
+
+## <a name="head7"></a> Examples
+
+
+Something interesting
+
+
+-----
+

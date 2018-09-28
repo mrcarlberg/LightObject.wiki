@@ -60,7 +60,7 @@ The LightObject framework has a wide spectre of functionality for constructing a
    
    `var predicate = [CPPredicate predicateWithFormat: @"firstname like 'J*' and 'surname = 'Bach'"];`
    
-* __Objects are locally stored in an `LOObjectContext` who keeps track of changes done.__
+* __Objects are locally stored in an `LOObjectContext` to keep track of changes done.__
 
    When objects are fetched they are registered in the `LOObjectContext`. This context keeps track of changes done to the objects and can also tell if the object is stored or newly created. Some other functions are creating new objects of a type, insert objects and delete objects in the context. It also handles the relationship between the objects.
    

@@ -176,11 +176,26 @@ Something interesting
 
 ## <a name="head7"></a> Examples
 
-* How to do fetch all rows of a entity
+* How to fetch all rows of a entity
 
 ```objective-c
     var fetchSpecification = [LOFetchSpecification fetchSpecificationForEntityNamed:@"Person" qualifier:nil];
     [objectContext requestObjectsWithFetchSpecification:fetch SpecificationwithCompletionHandler:function(objects, statusCode) {
+        if (statusCode === 200) {
+            // Do something with the objects
+        }
+    }];
+```
+
+* How to add an operator to the fetch
+An operator is extra information that is sent to the backend. It is used for example to tell the backend to do a lazy fetch (just send the primary keys) or count the number of objects (just send a number with the number of rows).
+The default behavior that is used with the [objc-backend](https://gitHub.com/mrcarlberg/objj-backend) is to add the operator after the method in the url. Normal url for a fetch is http://localhost/backend/fetch/Person. If a ```lazy``` operator is added the url will look like http://localhost/backend/fetch/lazy/Person
+
+```objective-c
+    var fetchSpecification = [LOFetchSpecification fetchSpecificationForEntityNamed:@"Person" qualifier:nil];
+    [fetchSpecification setOperator:@"lazy"];
+
+    [objectContext requestObjectsWithFetchSpecification:fetchSpecification withCompletionHandler:function(objects, statusCode) {
         if (statusCode === 200) {
             // Do something with the objects
         }
@@ -209,4 +224,3 @@ Something interesting
 
 
 -----
-

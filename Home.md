@@ -187,6 +187,26 @@ Something interesting
     }];
 ```
 
+* How I can alter the request before it is sent to the backend.
+
+```objective-c
+    var fetchSpecification = [LOFetchSpecification fetchSpecificationForEntityNamed:@"Person" qualifier:nil];
+
+    [fetchSpecification setRequestPreProcessBlock:function(request) {
+        [request setHTTPMethod:@"POST"];
+        [request setHTTPBody:[CPString JSONFromObject:{
+            sessionKey: theSessionKey,
+            itemKeys: itemKeys
+        }]];
+    }];
+
+    [objectContext requestObjectsWithFetchSpecification:fetchSpecification withCompletionHandler:function(objects, statusCode) {
+        if (statusCode === 200) {
+            // Do something with the objects
+        }
+    }];
+```
+
 
 -----
 

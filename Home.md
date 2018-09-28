@@ -32,7 +32,7 @@ To fetch data one will need some kind of server backend that handles the request
 ## <a name="head1"></a> Functionality overview
 
 
-The LightObject framework has a wide spectre of functionality for constructing and accessing object structures. 
+The LightObject framework has a wide spectra of functionality for constructing and accessing object structures. 
 
 * __A model driven metadata definition of the content and the structure of the data using an Xcode model compliant definition.__ 
 

@@ -36,7 +36,7 @@ The LightObject framework has a wide spectra of functionality for constructing a
 
 * __A model driven metadata definition of the content and the structure of the data using an Xcode model compliant definition.__ 
 
-   It's possible to create the metadata model in Xcode model builder or by hand and let this model reside in the application or on the server. When the application initialises the LightObject framework it asks the backend for the model. 
+   It's possible to create the metadata model in Xcode model builder or by hand and let this model reside in the application or on the server. When the application initializes the LightObject framework it asks the backend for the model. 
    
    Models consists of entities, attributes and relationships to other entities. Each of there have properties that tells the LightObject framework how it should handle them in different situations.
    

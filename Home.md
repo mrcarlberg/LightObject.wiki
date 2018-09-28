@@ -123,7 +123,7 @@ Here is a much simplified standard .xcdatamodeld content file example:
 </model>
 ```
 
-LightObject reads this file so it can understand the data recieve from a backend, it uses it to create and populate the objects in the application. Only a subset of the info CoreData uses is valid in LightObject.
+LightObject reads this file so it can understand the data receive from a backend, it uses it to create and populate the objects in the application. Only a subset of the info CoreData uses is valid in LightObject.
 
 In the model it is possible to add properties to entities, attributes and relationships. Some of these properties that Xcode visualize are not used and some is not present in Xcode to set other than if you name them yourself in the user info part of the definition. A list of the properties used are explained here:
 

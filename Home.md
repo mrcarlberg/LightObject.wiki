@@ -72,6 +72,10 @@ The LightObject framework has a wide spectra of functionality for constructing a
    
    ```objective-c
     var objectContext = [[LOObjectContext alloc] init];
+    var objectStore = [[LOBackendObjectStore alloc] init];
+
+    [objectContext setObjectStore:objectStore];
+
     var predicate = [CPPredicate predicateWithFormat: @"firstname like 'J*' and 'surname = 'Bach'"];
     var fetchSpecification = [LOFetchSpecification fetchSpecificationForEntityNamed:@"Person"];
     

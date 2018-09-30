@@ -13,17 +13,18 @@ To fetch data one will need some kind of server backend that handles the request
 
 [Model driven Object structure](#head2)
 
+[Business Objects](#head3)
 
-[Common used API](#head3)
-
-
-[Using predicate to fetch objects](#head4)
+[Common used API](#head4)
 
 
-[Faulting and lazy fetch](#head5)
+[Using predicate to fetch objects](#head5)
 
 
-[The REST like protocol](#head6)
+[Faulting and lazy fetch](#head6)
+
+
+[The REST like protocol](#head7)
 
 
 -----
@@ -141,17 +142,11 @@ In the model it is possible to add properties to entities, attributes and relati
 
 -----
 
+## <a name="head3"></a> Business Objects
 
-## <a name="head3"></a> Common used API
+The design of the LOF is that a Business Object can be any class. It does not need to inherit from anything like Core Data's NSManagedObject. It only has to be Key Value Coding compliant. CPObject is Key Value Coding compliant so the easiest way is to just inherit from CPObject. This allows any class like CPMutableDictionary to be a Business Object.
 
-
-Something interesting
-
-
------
-
-
-## <a name="head4"></a> Using predicate to fetch objects
+## <a name="head4"></a> Common used API
 
 
 Something interesting
@@ -160,7 +155,7 @@ Something interesting
 -----
 
 
-## <a name="head5"></a> Faulting and lazy fetch
+## <a name="head5"></a> Using predicate to fetch objects
 
 
 Something interesting
@@ -169,7 +164,7 @@ Something interesting
 -----
 
 
-## <a name="head6"></a> The REST like protocol
+## <a name="head6"></a> Faulting and lazy fetch
 
 
 Something interesting
@@ -178,7 +173,16 @@ Something interesting
 -----
 
 
-## <a name="head7"></a> Examples
+## <a name="head7"></a> The REST like protocol
+
+
+Something interesting
+
+
+-----
+
+
+## <a name="head8"></a> Examples
 
 ### How to fetch all rows of an entity
 

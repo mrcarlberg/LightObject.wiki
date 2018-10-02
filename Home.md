@@ -186,7 +186,8 @@ Something interesting
 Debugging communication with the backend and bindings with UI controls is done by setting method ```setDebugMode:``` on the LOObject.
 
 Here are the available modes:
-```LOObjectContextDebugModeFetch
+```
+LOObjectContextDebugModeFetch
 LOObjectContextDebugModeSaveChanges
 LOObjectContextDebugModeReceiveData
 LOObjectContextDebugModeObserveValue
@@ -194,7 +195,8 @@ LOObjectContextDebugModeAllInfo
 ```
 Example:
 
-```[objectContext setDebugMode:LOObjectContextDebugModeSaveChanges | LOObjectContextDebugModeObserveValue]
+```
+[objectContext setDebugMode:LOObjectContextDebugModeSaveChanges | LOObjectContextDebugModeObserveValue]
 ```
 
 ## <a name="head9"></a> Examples

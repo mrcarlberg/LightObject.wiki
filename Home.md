@@ -27,6 +27,8 @@ To fetch data one will need some kind of server backend that handles the request
 [The REST like protocol](#head7)
 
 
+[Debugging](#head8)
+
 -----
 
 

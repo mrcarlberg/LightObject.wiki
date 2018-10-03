@@ -159,6 +159,7 @@ In the model it is possible to add properties to entities, attributes and relati
 |            |Optional            |optional             |Flag if NULL is allowed in DB     |  Yes    |
 |            |Destination         |destinationEntity    |Destination Entity name           |  No     |
 
+
 -----
 
 ## <a name="head3"></a> Business Objects

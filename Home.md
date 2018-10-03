@@ -134,14 +134,6 @@ LightObject reads this file so it can understand the data receive from a backend
 
 In the model it is possible to add properties to entities, attributes and relationships. Some of these properties that Xcode visualize are not used and some is not present in Xcode to set other than if you name them yourself in the user info part of the definition. A list of the properties used are explained here:
 
-|      |Property|   Explanation                     |Optional|User Info|
-|------|--------|-----------------------------------|:------:|:-------:|
-|Entity|name    | Name of the entity                |        |         |
-|      |class	| The name of the class             |  Yes   |   Yes   |
-|      |xxxx    | Xxxxy                             |        |         |
-|      |xxxx    | Xxxxy                             |        |         |
-|      |xxxx    | Xxxxy                             |        |         |
-
 
 |            |Name                |Property             |  Explanation                     |Optional |
 |------------|--------------------|---------------------|----------------------------------|:-------:|

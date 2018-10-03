@@ -142,6 +142,31 @@ In the model it is possible to add properties to entities, attributes and relati
 |      |xxxx    | Xxxxy                             |        |         |
 |      |xxxx    | Xxxxy                             |        |         |
 
+
+|            |Name                |Property             |  Explanation                     |Optional |
+|------------|--------------------|---------------------|----------------------------------|:-------:|
+|Entity      |Name                |name                 |Name of the entity                |  No     |
+|            |Abstract            |isAbstract           |Flag if abstract                  |  Yes    |
+|            |Parent              |parentEntity         |Name of parent entity             |Not used |
+| Class      |Name                |representedClassName |Name of the entity class          |  Yes    |
+|            |Modul               |                     |                                  |Not used |
+|            |Codegen             |                     |                                  |Not used |
+| UserInfo   |entityName          |                     |Local entity name                 |         |
+|            |parentEntity        |                     |Super entity name                 |         |
+|Attribute   |Name                |name                 |Name of the attribute             |  No     |
+|            |Transient           |transient            |Flag if not saved                 |  Yes    |
+|            |Optional            |optional             |Flag if NULL is allowed in DB     |  Yes    |
+|            |Type                |attributeType        |Type of data                      |  No     |
+|            |Validation          |                     |                                  |Not used |
+|            |Max/Min length      |                     |                                  |Not used |
+|            |Default value       |defaultValueString   |Default value on attribute        |Not used*|
+| UserInfo   |foreignKey          |                     |Foreign key to one                |         |
+|            |valueTransformerName|                     |Name on transformer               |Not used |
+|Relationship|Name                |name                 |Name of the relationship          |  No     |
+|            |Transient           |transient            |Flag if not saved                 |  Yes    |
+|            |Optional            |optional             |Flag if NULL is allowed in DB     |  Yes    |
+|            |Destination         |destinationEntity    |Destination Entity name           |  No     |
+
 -----
 
 ## <a name="head3"></a> Business Objects

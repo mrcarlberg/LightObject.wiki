@@ -158,6 +158,8 @@ In the model it is possible to add properties to entities, attributes and relati
 |            |Transient           |transient            |Flag if not saved                 |  Yes    |
 |            |Optional            |optional             |Flag if NULL is allowed in DB     |  Yes    |
 |            |Destination         |destinationEntity    |Destination Entity name           |  No     |
+|•UserInfo   |primaryKey          |                     |Primary key to many               |         |
+|            |foreignKey          |                     |Foreign key to one                |         |
 
 
 -----

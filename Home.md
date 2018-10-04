@@ -31,7 +31,7 @@ To fetch data one will need some kind of server backend that handles the request
 
 -----
 
-More examples can bee found at the [Examples page.](https://github.com/mrcarlberg/LightObject/wiki/Examples).
+More examples can be found at the [Examples page.](https://github.com/mrcarlberg/LightObject/wiki/Examples).
 
 -----
 

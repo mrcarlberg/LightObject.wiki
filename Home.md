@@ -217,9 +217,6 @@ The most common operator I ”count” that just returns the number of hits the 
 ```
 
 
-Something interesting
-
-
 -----
 
 

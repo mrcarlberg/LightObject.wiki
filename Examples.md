@@ -1,9 +1,3 @@
-Example:
-
-```
-[objectContext setDebugMode:LOObjectContextDebugModeSaveChanges | LOObjectContextDebugModeObserveValue]
-```
-
 ## <a name="head9"></a> Examples
 
 ### How to fetch all rows of an entity

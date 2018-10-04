@@ -180,8 +180,75 @@ The design of the LOF is that a Business Object can be any class. It does not ne
 
 ## <a name="head4"></a> Common used API
 
+Creating ObjectStore
+```
+objectStore = [[BOPObjectStore alloc] initWithModel:LOF_MODEL];
+```
 
-Something interesting
+Creating ObjectContext
+```
+objectContext = [[LOObjectContext alloc] initWithDelegate:self];
+[objectContext setObjectStore:objectStore];
+```
+
+Configuration of object context
+```
+[objectContext setAutoCommit:NO];
+[objectContext setSharedObjectContext:SharedObjectContext];
+```
+
+FetchSpecification setup
+```
+predicate = [BTPredicate keyPath:@"primaryKey" equalsConstantValue:anOrganizationId];
+
+fetchSpecification = [LOFetchSpecification fetchSpecificationForEntityNamed:@”Person”];
+[fetchSpecification setQualifier:predicate];
+
+fetchSpecification = [LOFetchSpecification fetchSpecificationForEntityNamed:@"Person" qualifier:predicate];
+```
+
+Requesthandling
+```
+[objectContext requestObjectsWithFetchSpecification:fetchSpecification withCompletionHandler:function(objects, statusCode) {
+            if (statusCode === 200) { . . . }
+		}];
+```
+or …
+
+```
+[objectContext requestObjectsWithFetchSpecification:fetchSpecification];
+```
+
+and its delegate. …
+
+```
+// Callback for received objects from the LOObjectContexts
+- (void)objectContext:(LOObjectContext) anObjectContext objectsReceived:(CPArray) someObjects withFetchSpecification:(LOFetchSpecification)aFetchSpecification {
+   if (anObjectContext === objectContext) {
+        if (aFetchSpecification === fetchSpecification) {
+            // Put something here
+        }
+    }
+}
+```
+
+Saving
+```
+[objectContext saveChanges];
+```
+
+and its delegate. …
+
+```
+- (BOOL)objectContext:(LOObjectContext)context shouldSaveChanges:(CPDictionary)changes withObject:(id)anObject inserted:(BOOL)isInserted {
+	var shouldSave = YES;
+	// We only check for save if there is changes to the object or if it is newly created
+	if ((changes && [changes count] > 0) || isInserted) {
+    	shouldSave = [self validateObjectForSave:anObject]; // For example …
+	}
+   return shouldSave;
+}
+```
 
 
 -----

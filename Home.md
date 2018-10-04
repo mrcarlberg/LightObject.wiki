@@ -31,6 +31,7 @@ To fetch data one will need some kind of server backend that handles the request
 
 -----
 
+More examples can bee found at the ## <a url="" name="head1">Examples page</a>.
 
 ## <a name="head1"></a> Functionality overview
 

@@ -62,6 +62,12 @@ The LightObject framework has a wide spectra of functionality for constructing a
    Example:
    
    `var predicate = [CPPredicate predicateWithFormat: @"firstname like 'J*' and 'surname = 'Bach'"];`
+
+* __Fetching objects or object graphs can be handled by lazy fetching__
+
+   One really powerful feature in the LOF is the ability to handle ’lazy’ fetch where not the actual objects are fetched rather only the primaryKey is transfered from the backend and made into a fault object in the client. As soon as an attribute is accessed the fault gets triggered and the whole object is fetched. This saves a lot of transferring when using lists of a big number of objects. 
+Since the transfer is done asynchronously bindings to the views are to be preferred since then the UI gets updated automatically when the trigger finishes.
+
    
 * __Objects are locally stored in an `LOObjectContext` to keep track of changes done.__
 

@@ -15,17 +15,13 @@ To fetch data one will need some kind of server backend that handles the request
 
 [Business Objects](#head3)
 
-[Common used API](#head4)
+[Using predicate to fetch objects](#head4)
 
+[Faulting and lazy fetch](#head5)
 
-[Using predicate to fetch objects](#head5)
+[The REST like protocol](#head6)
 
-
-[Faulting and lazy fetch](#head6)
-
-
-[The REST like protocol](#head7)
-
+[Common used API](#head7)
 
 [Debugging](#head8)
 

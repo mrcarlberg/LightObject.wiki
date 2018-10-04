@@ -31,10 +31,11 @@ To fetch data one will need some kind of server backend that handles the request
 
 -----
 
-More examples can bee found at the ## <a url="" name="head1">Examples page</a>.
+More examples can bee found at the <a url="https://github.com/mrcarlberg/LightObject/wiki/Examples" name="head1">Examples page</a>.
 
 ## <a name="head1"></a> Functionality overview
 
+-----
 
 The LightObject framework has a wide spectra of functionality for constructing and accessing object structures. 
 

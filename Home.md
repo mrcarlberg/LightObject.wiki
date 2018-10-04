@@ -190,16 +190,21 @@ After setting up the LOF with an object store and an object context, the next th
 The fetch specification has a number of ways to configure its task:
 First it needs to be handled the entity name of the objects to be fetched using one of the following methods.
 
-```(LOFetchSpecification) fetchSpecificationForEntityNamed:(CPString) anEntityName 
+```
+(LOFetchSpecification) fetchSpecificationForEntityNamed:(CPString) anEntityName 
 ```
 or
-```+ (LOFetchSpecification) fetchSpecificationForEntityNamed:(CPString) anEntityName qualifier:(CPPredicate) aQualifier
+```
++ (LOFetchSpecification) fetchSpecificationForEntityNamed:(CPString) anEntityName qualifier:(CPPredicate) aQualifier
 ```
 
 Second it has to be feed a qualifier, a predicate, if it should not fetch the all the objects of that entity. This predicate will filter the fetch result with the setup of the predicate. Like:
+```
 predicate = [CPPredicate keyPath:@”primaryKey” equalsConstantValue:aPrimaryKey];
+```
 or like:
-```predicate1 = [CPPredicate keyPath:@"personForeignKey" equalsConstantValue:[thePerson uuid]];
+```
+predicate1 = [CPPredicate keyPath:@"personForeignKey" equalsConstantValue:[thePerson uuid]];
 predicate2 = [CPPredicate keyPath:@"lastName" notEqualsConstantValue:[somePerson name]];
 predicate = [CPCompoundPredicate andPredicateWithSubpredicates:[predicate1, predicate2]];
 ```
@@ -207,7 +212,8 @@ or other predicates more complex.
 
 Third it could be supplied an operator that tells the backend how to respond to the request.
 The most common operator I ”count” that just returns the number of hits the fetch will return without  operator.
-```[fetchSpecification setOperator: @"count"];
+```
+[fetchSpecification setOperator: @"count"];
 ```
 
 

@@ -229,8 +229,7 @@ Here is an example how to trigger the fault:
 coapplicant = [aMember valueForKey:@"coapplicant"];
 [objectContext triggerFault:coapplicant withCompletionHandler:function() 
   {
-    noOfFetches--;
-    [self tryCreateReport];
+    // Continue processing
     }
 ];
 ```

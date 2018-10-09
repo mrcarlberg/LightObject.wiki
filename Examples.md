@@ -1,5 +1,15 @@
 ## <a name="head9"></a> Examples
 
+### Code standard
+
+The best way is to always use singular names for entities
+Like Person or Customer. A to one relation to a person should be called person.
+A to many relation to a list of persons should be called persons
+You could call them something else but it will be more streamlined to do this.
+
+If the columnName differ from the attributeName it is possible to add the actual column name in the  user info. But you also have to add information about the foreign key etc in the user info dictionary on the relationship attribute in the model file.
+
+
 ### How to fetch all rows of an entity
 
 ```objective-c

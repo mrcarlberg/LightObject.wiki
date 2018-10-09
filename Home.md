@@ -282,24 +282,6 @@ Requesthandling
             if (statusCode === 200) { . . . }
 		}];
 ```
-or …
-
-```
-[objectContext requestObjectsWithFetchSpecification:fetchSpecification];
-```
-
-and its delegate. …
-
-```
-// Callback for received objects from the LOObjectContexts
-- (void)objectContext:(LOObjectContext) anObjectContext objectsReceived:(CPArray) someObjects withFetchSpecification:(LOFetchSpecification)aFetchSpecification {
-   if (anObjectContext === objectContext) {
-        if (aFetchSpecification === fetchSpecification) {
-            // Put something here
-        }
-    }
-}
-```
 
 Saving
 ```

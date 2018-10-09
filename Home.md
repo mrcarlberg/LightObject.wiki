@@ -218,7 +218,23 @@ The most common operator I ”count” that just returns the number of hits the 
 ## <a name="head6"></a> Faulting and lazy fetch
 
 
-Something interesting
+One really powerful feature is that it can create faults for related objects. So if a order object has a relation to a list of order items, when the order is fetched the property orderItems will automatically be populated with an array fault. The fault will trigger a new fetch on all the objects order items, when accessed the first time. Same if the relation object is a ”to one” relationship, but then an object fault is created.
+
+To trigger a fault in advance there is a method in the object context that does this and takes a completionHandler as argument so it will be easy to read what happens when the trigger has executed and the real object has been read in. To check out if an object is a fault one can use the protocol to find out: isFault = [obj conformsToProtocol:@protocol(LOFault)];
+
+
+Here is an example how to trigger the fault:
+
+```
+coapplicant = [aMember valueForKey:@"coapplicant"];
+[objectContext triggerFault:coapplicant withCompletionHandler:function() 
+  {
+    noOfFetches--;
+    [self tryCreateReport];
+    }
+];
+```
+
 
 
 -----

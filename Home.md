@@ -227,7 +227,22 @@ Something interesting
 ## <a name="head7"></a> The REST like protocol
 
 
-Something interesting
+When a business object held by the object context is created or if it is deleted or altered, the LOF keeps track of all these changes. Then when it gets the saveChanges message it posts these changes to the bbackend for storage. In a complex save all three changes have to be handled: inserts, updates and deletions. So the object store, when gathering the object contexts changes, it loops through these changes and creates 3 arrays one with inserts, one with updates and one with deletions. When creating these arrays the object store removes inserts and updates for objects that has been deleted.
+The method that actually saves the changes to the backend is the object store method saveChangesWithObjectContext:withCompletionHandler:, and it creates a JSON structure that gets posted to the backend.
+
+Example on an JSON array with changes:
+
+```
+[
+{"inserts":[{"name":"TestKonstant","explanation":"Konstant för testning","value":"2","group":"1","_tmpid":"0","_type":"bofConstant"}],"sessionKey":"CguJvwR7RBepzjXSz2o0Ylf1K9V"}
+
+{”updates":[{"value":"5","_type":"bofConstant","primaryKey":"5BB758F2FC2D0003AA9B07EC"}],"sessionKey":"CguJvwR7RBepzjXSz2o0Ylf1K9V"}
+
+{”deletes":[{"_type":"bofConstant","primaryKey":"5BB758F2FC2D0003AA9B07EC"}],"sessionKey":"CguJvwR7RBepzjXSz2o0Ylf1K9V"}
+]
+```
+
+When the backend receives this array in JSON form it sorts it out and stores these changes into the database.
 
 
 -----

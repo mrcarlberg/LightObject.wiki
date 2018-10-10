@@ -1,6 +1,6 @@
 
 
-How can I store the data somewhere else?
+### How can I store the data somewhere else?
 
 The LOF has the concept of Entity with Attributes. It also has the option to use Relationships between these Entities. Every entity has also the concept of rows that each is identifiable by an id. In the client these are represented as regular Objective-J objects with attributes. A query is usually done with CPPredicates. The LOF has an Object Store layer that handles how the data is stored. The current implementation talks with a backend using a proprietary JSON format. The objj-backend is an open source backend implementation in Objective-J that talks this proprietary JSON format. Currently the backend stores the data in a Postgres database but it is easy to implement other sql or even no sql databases as an adaptor in the backend. There are two ways to store the data somewhere else.
 
